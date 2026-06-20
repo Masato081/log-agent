@@ -39,29 +39,24 @@ def generate_report(errors, warnings, info, ai_analysis):
 
     return "\n".join(report)
 
-# AI分析結果（Claude.aiからコピーした内容）
 ai_analysis = """
-🔴 ERROR
-Test case 002: Null pointer exception
-- 原因: 初期化されていないオブジェクト参照へのアクセス、またはAPIがnullを返した際の未処理
-- 対処: 該当箇所にnullチェックを追加。セットアップで必要なオブジェクトが正しく初期化されているか確認
+ERROR: Memory leak detected
+- 原因: メモリが解放されていない
+- 対処: Valgrindで特定しメモリ解放処理を追加
 
-Test case 005: Audio output not detected
-- 原因: テスト環境にオーディオデバイスが存在しない、または音声出力の権限・ドライバが未設定
-- 対処: CI/CD環境では仮想オーディオデバイスを導入するか、音声出力部分をモック化してテストから切り離す
+ERROR: Connection timeout
+- 原因: サーバーダウンまたはネットワーク障害
+- 対処: 疎通確認とリトライ処理の実装
 
-🟡 WARNING
-Response time exceeded 3000ms
-- 原因: DBクエリの遅延、外部API呼び出しのタイムアウト、またはテスト環境のリソース不足
-- 対処: ボトルネックをプロファイラで特定し、クエリ最適化やキャッシュを検討
+WARNING: CPU usage exceeded 80%
+- 原因: 無限ループや重い処理による負荷
+- 対処: プロファイラでボトルネックを特定
 """
 
-# メイン処理
 lines = read_log("test.log")
 errors, warnings, info = analyze_log(lines)
 report = generate_report(errors, warnings, info, ai_analysis)
 
-# レポートをファイルに保存
 with open("report.md", "w", encoding="utf-8") as f:
     f.write(report)
 
