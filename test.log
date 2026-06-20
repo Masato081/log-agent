@@ -1,0 +1,7 @@
+[INFO] System started 
+[INFO] Test case 001: PASS 
+[ERROR] Test case 002: FAIL - Null pointer exception 
+[INFO] Test case 003: PASS 
+[WARNING] Response time exceeded 3000ms 
+[ERROR] Test case 005: FAIL - Audio output not detected 
+[INFO] Test case 006: PASS 
